@@ -1,0 +1,213 @@
+%-------------------------------------------------------------------------------
+% CV Rando
+% Layout based on "ATS Friendly Technical Resume" by Burhan K (CC BY 4.0)
+% https://www.overleaf.com/latex/templates/ats-friendly-technical-resume/yrhtcnjyzgsf
+% Changes: A4 paper, profile photo in header, academic sections added.
+% Compile: latexmk -pdf cv.tex
+%-------------------------------------------------------------------------------
+\documentclass[a4paper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\input{glyphtounicode}
+\usepackage[sfdefault]{roboto}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\DisableLigatures[f]{encoding = *, family = *} % keep "fi"/"fl" as plain letters for ATS parsers
+
+\hypersetup{
+  pdftitle={Rando - Curriculum Vitae},
+  pdfauthor={Rando},
+  pdfkeywords={computer vision, medical imaging, machine learning, artificial intelligence, IoT, robotics, lecturer}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-0.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\pdfgentounicode=1
+
+% Section formatting
+\titleformat{\section}{\vspace{-4pt}\Large\bfseries\scshape\raggedright}{}{0em}{}[\titlerule\vspace{-5pt}]
+
+%------------------------- custom commands
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-2pt}}}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, itemsep=1pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------------------------------------------
+\begin{document}
+
+%------------------------- heading
+\begin{minipage}[c]{2.3cm}
+  \includegraphics[width=2.3cm]{photo.jpg}
+\end{minipage}%
+\hspace{0.4cm}%
+\begin{minipage}[c]{\dimexpr\linewidth-2.7cm\relax}
+  \raggedright
+  \textbf{\Huge Rando} \\ \vspace{3pt}
+  Lecturer in Computer Systems Engineering \\ \vspace{2pt}
+  \small Baubau, Southeast Sulawesi, Indonesia $|$
+  \href{mailto:randoago@gmail.com}{randoago@gmail.com} $|$
+  \href{https://randoago.github.io}{randoago.github.io} \\
+  \href{https://linkedin.com/in/randoago}{linkedin.com/in/randoago} $|$
+  \href{https://github.com/randoago}{github.com/randoago} $|$
+  ORCID: \href{https://orcid.org/0009-0007-4554-8466}{0009-0007-4554-8466}
+\end{minipage}
+
+%------------------------- summary
+\section{Summary}
+\small{Lecturer and researcher in computer vision, medical imaging, artificial intelligence and the Internet of Things. Works on reliable machine learning for medical and food images: honest evaluation (patient-level data splits, leakage checks, calibration), lightweight models such as extreme learning machines on frozen features, and open datasets for local contexts. Experienced in training teachers and students in coding, AI and robotics, and in geospatial mapping with QGIS and Tableau for community and environmental projects.}
+
+%------------------------- skills
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+    \textbf{Programming and ML}{: Python, TensorFlow, deep learning, computer vision, medical image analysis, image segmentation, time-series forecasting (LSTM), SQL, HTML} \\
+    \textbf{Data and GIS}{: Power BI, Tableau, QGIS, ArcGIS} \\
+    \textbf{Teaching}{: robotics, coding and AI for school students and teachers} \\
+    \textbf{Languages}{: Indonesian (native), English (fluent)}
+  }}
+\end{itemize}
+
+%------------------------- experience
+\section{Experience}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {Lecturer}{2023 -- Present}
+    {Universitas Muhammadiyah Buton}{Baubau, Indonesia}
+    \resumeItemListStart
+      \resumeItem{Teach in the Computer Systems Engineering program, focusing on AI, computer vision and IoT.}
+      \resumeItem{Lead the Riset Muhammadiyah Batch IX project on a hybrid GLCM-DenseNet model for calorie identification in traditional Buton food images.}
+      \resumeItem{Built and published the Traditional Buton Food Instance Segmentation Dataset (472 images, 1,219 annotated instances), registered with DJKI Indonesia.}
+      \resumeItem{Member of three national competitive research grants (BIMA, 2025--2026) on data-driven journalism, policy-issue dissemination and customary-land mapping.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Robotics Facilitator}{2025 -- Present}
+    {Sekolah Rakyat Terintegrasi 69 Buton Tengah}{Mawasangka, Central Buton, Indonesia}
+    \resumeItemListStart
+      \resumeItem{Facilitate robotics learning for students at an integrated elementary, junior and senior high school run under the Ministry of Social Affairs' Sekolah Rakyat program.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Facilitator, Coding and Artificial Intelligence Program}{2025}
+    {Ministry of Primary and Secondary Education (Kemendikdasmen)}{Indonesia}
+    \resumeItemListStart
+      \resumeItem{Trained primary and secondary school teachers in programming and artificial intelligence.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Branding and Tour Guide}{2018 -- 2019}
+    {Lepas Suntuk Tour}{}
+
+  \resumeSubheading
+    {Network Intern}{2016}
+    {PT Semen Indonesia}{}
+
+\resumeSubHeadingListEnd
+
+%------------------------- education
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Universitas Gadjah Mada}{Yogyakarta, Indonesia}
+    {Master of Information Technology}{}
+  \resumeSubheading
+    {Universitas Brawijaya}{Malang, Indonesia}
+    {Bachelor of Informatics Engineering}{}
+\resumeSubHeadingListEnd
+
+%------------------------- certifications
+\section{Certifications}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {TensorFlow Developer Specialization}{}
+    {DeepLearning.AI (Coursera)}{}
+    \resumeItemListStart
+      \resumeItem{Includes: Convolutional Neural Networks in TensorFlow; Natural Language Processing in TensorFlow; Sequences, Time Series and Prediction.}
+    \resumeItemListEnd
+  \resumeSubheading
+    {AI Bootcamp, Digital Talent Scholarship}{2019}
+    {Kominfo and Universitas Indonesia}{}
+\resumeSubHeadingListEnd
+
+%------------------------- talks
+\section{Invited Talks}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Speaker: ``Pemanfaatan AI pada Materi Pembelajaran'' (Using AI in Learning Materials)}{25--27 Sep 2026}
+    {Workshop Penguatan Komunitas Belajar Jenjang SMP Negeri/Swasta se-Kota Baubau}{Baubau, Indonesia}
+    \resumeItemListStart
+      \resumeItem{Organised by Dinas Pendidikan, Pemuda dan Olahraga, Pemerintah Kota Baubau, for public and private junior high school learning communities.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%------------------------- publications
+\section{Publications}
+\resumeItemListStart
+  \resumeItem{Rando, Agusman (2026). Multivariate Time-Series Flood Prediction Using LSTM Networks and GIS-Based Visualization of Meteorological Data from BMKG. \textit{Proceedings of ICOSEND 2025}, pp. 18--25.}
+  \resumeItem{Rando, L. R. Apriliyanto (2026). Adaptasi Arsitektur U-Net pada Citra Medis dan Non-Medis: Studi Kasus Segmentasi MRI dan Citra Umum. \textit{GENETIKA: Jurnal Generasi Teknologi Informasi dan Informatika}, 1(1).}
+  \resumeItem{H. Fajar Maulana, Rando, Hastuti, L. O. M. Zaitullah, Z. Zarifah Ferizka (2025). Formulation of a Model for the Dissemination of Government Policy Issues in Online Media and YouTube in Indonesia. \textit{Frontiers in Communication}, 10, 1710197.}
+  \resumeItem{Rando, Darmawan, L. O. R. Apriliyanto, Alkanza Patih R. (2025). Perbandingan Efektivitas Random Forest, XGBoost, SVM, dan ANN dalam Mengidentifikasi Stunting pada Anak Balita. \textit{JOSTECH Journal of Science and Technology}, 5(2), pp. 203--214.}
+  \resumeItem{Rando, N. A. Setiawan, A. E. Permanasari, R. Rulaningtyas, A. B. Suksmono, I. S. Sitanggang (2022). DCGAN-based Medical Image Augmentation to Improve ELM Classification Performance. \textit{IEEE COMNETSAT 2022}, pp. 206--211. DOI: 10.1109/COMNETSAT56033.2022.9994559}
+  \resumeItem{Rando, H. Fitriyah, W. Kurniawan (2018). Rancang Bangun Sistem Pengenalan Rambu Petunjuk Arah Berbasis Raspberry Pi Menggunakan Metode OCR. \textit{Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer}, 2(12), pp. 7394--7400.}
+\resumeItemListEnd
+
+%------------------------- datasets
+\section{Datasets}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Traditional Buton Food Instance Segmentation Dataset}{2026}
+    {Rando, A. Slamet, M. A. R. Asruddin}{github.com/randoago/buton-food-dataset}
+    \resumeItemListStart
+      \resumeItem{472 photographs and 1,219 polygon-annotated instances of eight traditional foods, with COCO conversion scripts and a near-duplicate-aware evaluation protocol. CC BY-NC 4.0; DJKI registration No. 001224028.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%------------------------- grants
+\section{Research Grants}
+\resumeItemListStart
+  \resumeItem{\textbf{Leader} -- Hybrid GLCM-DenseNet Model for Calorie Identification in Traditional Buton Food Images. Riset Muhammadiyah Batch IX.}
+  \resumeItem{\textbf{Member} (2026) -- Konseptual Model Jurnalisme Kebencanaan Berbasis Data: Studi Kasus pada Media Lokal di Sulawesi Tenggara. National Competitive Research (PFR), BIMA.}
+  \resumeItem{\textbf{Member} (2025) -- Formulasi Model Penyebaran Isu Kebijakan Pemerintah di Media Online dan YouTube di Indonesia. National Competitive Research (PFR), BIMA.}
+  \resumeItem{\textbf{Member} (2025) -- Pengembangan Model Peta Status Hukum Adat Berbasis Visual Data untuk Peningkatan Pelayanan Kepastian Hukum pada Masyarakat di Kepulauan Buton. National Competitive Research (PT-LM), BIMA.}
+\resumeItemListEnd
+
+\end{document}
